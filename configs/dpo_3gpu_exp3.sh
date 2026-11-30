@@ -6,7 +6,8 @@ if [ -z "$ADAPTER_DIR" ]; then
   exit 1
 fi
 
-export MAX_PIXELS=501760
+export MAX_PIXELS=301056
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export CUDA_VISIBLE_DEVICES=0,1,2
 export NPROC_PER_NODE=3
 export MASTER_PORT=29513
@@ -27,7 +28,7 @@ export MASTER_PORT=29513
   --attn_impl sdpa \
   --beta 0.1 \
   --freeze_vit true \
-  --freeze_aligner false \
+  --freeze_aligner true \
   --gradient_checkpointing true \
   --ddp_find_unused_parameters false \
   --per_device_train_batch_size 1 \
