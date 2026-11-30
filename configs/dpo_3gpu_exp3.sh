@@ -33,5 +33,5 @@ export MASTER_PORT=29513
   --save_total_limit 1 \
   --logging_steps 5 \
   --seed 42 \
-  --deepspeed /data/jinhao/cv_vlm_2080ti_setup/ds_zero2_2080ti_fp16.json \
+  --deepspeed /data/jinhao/projects/project1_industrial_vlm/configs/ds_zero2_2080ti_fp16_stable.json \
   --output_dir /data/jinhao/projects/project1_industrial_vlm/output/exp3_sft_dpo
