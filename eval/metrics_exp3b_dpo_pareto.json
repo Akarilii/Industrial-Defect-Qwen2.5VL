@@ -1,0 +1,18 @@
+{
+  "exp_name": "exp3b_dpo_pareto",
+  "total_samples": 549,
+  "normal_samples": 172,
+  "anomalous_samples": 377,
+  "strict_json_rate": 99.82,
+  "any_json_rate": 99.82,
+  "anomaly_precision": 74.17,
+  "anomaly_recall": 94.43,
+  "anomaly_f1": 83.08,
+  "defect_cls_acc": 49.6,
+  "normal_false_alarm_rate": 72.09,
+  "tp": 356,
+  "fp": 124,
+  "tn": 48,
+  "fn": 21,
+  "elapsed_sec": 729.5
+}

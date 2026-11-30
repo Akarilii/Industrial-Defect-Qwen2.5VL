@@ -1,0 +1,18 @@
+{
+  "exp_name": "exp3_sft_dpo",
+  "total_samples": 549,
+  "normal_samples": 172,
+  "anomalous_samples": 377,
+  "strict_json_rate": 99.82,
+  "any_json_rate": 99.82,
+  "anomaly_precision": 90.39,
+  "anomaly_recall": 54.91,
+  "anomaly_f1": 68.32,
+  "defect_cls_acc": 29.97,
+  "normal_false_alarm_rate": 12.79,
+  "tp": 207,
+  "fp": 22,
+  "tn": 150,
+  "fn": 170,
+  "elapsed_sec": 700.8
+}
