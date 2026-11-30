@@ -6,7 +6,8 @@ if [ -z "$ADAPTER_DIR" ]; then
   exit 1
 fi
 
-export MAX_PIXELS=200704
+export MAX_PIXELS=153664
+export IMAGE_MAX_TOKEN_NUM=196
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export CUDA_VISIBLE_DEVICES=0,1,2
 export NPROC_PER_NODE=3
