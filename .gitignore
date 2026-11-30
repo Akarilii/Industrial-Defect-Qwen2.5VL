@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.zip
+*.tar.gz
+*.log
+output/
+checkpoints/
+data/*.jsonl
+wandb/
+.DS_Store

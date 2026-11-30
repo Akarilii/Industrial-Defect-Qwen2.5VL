@@ -1,0 +1,18 @@
+{
+  "exp_name": "exp0_zeroshot",
+  "total_samples": 549,
+  "normal_samples": 172,
+  "anomalous_samples": 377,
+  "strict_json_rate": 99.82,
+  "any_json_rate": 99.82,
+  "anomaly_precision": 79.21,
+  "anomaly_recall": 58.62,
+  "anomaly_f1": 67.38,
+  "defect_cls_acc": 23.61,
+  "normal_false_alarm_rate": 33.72,
+  "tp": 221,
+  "fp": 58,
+  "tn": 114,
+  "fn": 156,
+  "elapsed_sec": 702.9
+}
