@@ -64,8 +64,9 @@ def main():
         device_map="auto",
     )
     if args.adapter:
-        print(f"[{args.exp_name}] Loading LoRA adapter: {args.adapter}")
+        print(f"[{args.exp_name}] Loading & merging LoRA adapter in RAM: {args.adapter}")
         model = PeftModel.from_pretrained(model, args.adapter)
+        model = model.merge_and_unload()
     model.eval()
 
     with open(args.test_jsonl, "r", encoding="utf-8") as f:

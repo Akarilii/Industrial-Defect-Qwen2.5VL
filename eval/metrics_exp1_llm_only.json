@@ -1,0 +1,18 @@
+{
+  "exp_name": "exp1_llm_only",
+  "total_samples": 549,
+  "normal_samples": 172,
+  "anomalous_samples": 377,
+  "strict_json_rate": 99.82,
+  "any_json_rate": 99.82,
+  "anomaly_precision": 73.19,
+  "anomaly_recall": 96.29,
+  "anomaly_f1": 83.16,
+  "defect_cls_acc": 49.07,
+  "normal_false_alarm_rate": 77.33,
+  "tp": 363,
+  "fp": 133,
+  "tn": 39,
+  "fn": 14,
+  "elapsed_sec": 1243.2
+}
