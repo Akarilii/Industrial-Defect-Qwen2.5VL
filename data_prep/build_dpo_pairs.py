@@ -96,7 +96,7 @@ def main():
     rng.shuffle(train_good)
     rng.shuffle(train_anom)
 
-    pool = val_recs + train_good[:500] + train_anom[:500]
+    pool = val_recs + train_good[:450] + train_anom[:250]
     rng.shuffle(pool)
     print(f"[DPO Prep] Sampling on-policy predictions from {len(pool)} non-test images ...")
 
@@ -108,6 +108,7 @@ def main():
         args.model, torch_dtype=torch.float16, attn_implementation="sdpa", device_map="auto"
     )
     model = PeftModel.from_pretrained(model, args.adapter)
+    model = model.merge_and_unload()
     model.eval()
 
     on_policy_pairs = []
@@ -137,9 +138,7 @@ def main():
             gen_ids = model.generate(
                 **inputs,
                 max_new_tokens=160,
-                do_sample=True,
-                temperature=0.75,
-                top_p=0.9,
+                do_sample=False,
             )
         trimmed = [o[len(i) :] for i, o in zip(inputs.input_ids, gen_ids)]
         decoded = processor.batch_decode(trimmed, skip_special_tokens=True)
