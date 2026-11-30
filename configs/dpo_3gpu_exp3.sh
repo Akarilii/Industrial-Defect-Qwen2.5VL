@@ -6,7 +6,7 @@ if [ -z "$ADAPTER_DIR" ]; then
   exit 1
 fi
 
-export MAX_PIXELS=301056
+export MAX_PIXELS=200704
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export CUDA_VISIBLE_DEVICES=0,1,2
 export NPROC_PER_NODE=3
@@ -34,6 +34,7 @@ export MASTER_PORT=29513
   --per_device_train_batch_size 1 \
   --gradient_accumulation_steps 8 \
   --learning_rate 5e-6 \
+  --optim paged_adamw_8bit \
   --warmup_ratio 0.05 \
   --max_grad_norm 1.0 \
   --num_train_epochs 2 \
