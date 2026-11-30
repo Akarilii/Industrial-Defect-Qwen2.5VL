@@ -7,7 +7,7 @@ export MASTER_PORT=29512
 
 /data/jinhao/envs/cv_vlm/bin/swift sft \
   --model /data/jinhao/models/Qwen2.5-VL-3B-Instruct \
-  --train_type lora \
+  --tuner_type lora \
   --dataset /data/jinhao/projects/project1_industrial_vlm/data/train.jsonl \
   --val_dataset /data/jinhao/projects/project1_industrial_vlm/data/val.jsonl \
   --torch_dtype float16 \
