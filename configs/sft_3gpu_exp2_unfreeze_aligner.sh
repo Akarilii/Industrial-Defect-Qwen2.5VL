@@ -8,6 +8,9 @@ export MASTER_PORT=29512
 /data/jinhao/envs/cv_vlm/bin/swift sft \
   --model /data/jinhao/models/Qwen2.5-VL-3B-Instruct \
   --tuner_type lora \
+  --quant_bits 4 \
+  --bnb_4bit_quant_type nf4 \
+  --bnb_4bit_compute_dtype float16 \
   --dataset /data/jinhao/projects/project1_industrial_vlm/data/train.jsonl \
   --split_dataset_ratio 0.0 \
   --torch_dtype float16 \
@@ -20,15 +23,15 @@ export MASTER_PORT=29512
   --freeze_vit true \
   --freeze_aligner false \
   --gradient_checkpointing true \
+  --ddp_find_unused_parameters false \
   --per_device_train_batch_size 1 \
   --gradient_accumulation_steps 8 \
-  --learning_rate 5e-5 \
+  --learning_rate 1e-4 \
   --warmup_ratio 0.05 \
-  --max_grad_norm 0.5 \
+  --max_grad_norm 1.0 \
   --num_train_epochs 2 \
   --save_steps 100 \
   --save_total_limit 1 \
   --logging_steps 10 \
   --seed 42 \
-  --deepspeed /data/jinhao/projects/project1_industrial_vlm/configs/ds_zero2_2080ti_fp16_stable.json \
   --output_dir /data/jinhao/projects/project1_industrial_vlm/output/exp2_unfreeze_aligner
