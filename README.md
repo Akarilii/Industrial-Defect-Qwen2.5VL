@@ -4,6 +4,16 @@
 
 ---
 
+## 可视化核心实验看板（5 组消融对比）
+
+![工业 VLM 5 组消融实验可视化看板](assets/vlm_ablation_dashboard.png)
+
+> **看图说明**：四色柱状图（越高越好）分别对应精确率 Precision、召回率 Recall、综合 F1 与细粒度缺陷分类准确率 ClsAcc；**红色折线 FAR（越低越好）**代表正常良品误报率。可以看到：SFT+解冻 Aligner（Exp 2）将召回率拉满至 `94.69%`、细分类 ClsAcc 升至 `49.87%`；在此基础上做强效 On-policy DPO（Exp 3a）后，误报率 FAR 从 `73.26%` 断崖式压降至 **`12.79%`（-60.47%）**，精确率升至 **`90.39%`**。
+>
+> **完整结构化数据归档**：[`eval/all_experiments_summary.json`](eval/all_experiments_summary.json) | [`eval/bad_case_analysis.md`](eval/bad_case_analysis.md)
+
+---
+
 ## 1. 核心技术亮点与真实硬件排障记录（RTX 2080 Ti `sm_75`）
 
 * **严格防泄露多模态数据工程**：基于 `MMAD` 官方标注（`DS-MVTec + MVTec-LOCO`，共 3,235 张图、20 类工业产品），严格按**唯一图像 ID** 分层切分 `train (2,365) / val (321) / test (549)`，通过集合交集断言确保零泄露，且 `test` 集保留 `31.3%`（172 张）正常良品专门评测幻觉误报。

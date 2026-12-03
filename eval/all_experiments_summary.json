@@ -1,0 +1,73 @@
+{
+  "project": "Industrial-Defect-Qwen2.5VL",
+  "hardware": "3 x NVIDIA RTX 2080 Ti (11GB, Turing sm_75)",
+  "dataset": {
+    "name": "MMAD (DS-MVTec + MVTec-LOCO)",
+    "total_images": 3235,
+    "product_categories": 20,
+    "split_strategy": "Stratified Image-ID Anti-Leakage Split",
+    "train": 2365,
+    "val": 321,
+    "test": 549,
+    "test_normal_count": 172,
+    "test_normal_ratio_pct": 31.33,
+    "test_defect_count": 377
+  },
+  "experiments": [
+    {
+      "id": "Exp 0",
+      "name": "Zero-shot Baseline (Qwen2.5-VL-3B-Instruct)",
+      "json_valid_pct": 99.82,
+      "precision_pct": 79.21,
+      "recall_pct": 58.62,
+      "f1_pct": 67.38,
+      "cls_acc_pct": 23.61,
+      "false_alarm_rate_pct": 33.72,
+      "bad_cases": 346
+    },
+    {
+      "id": "Exp 1",
+      "name": "SFT (4-bit QLoRA, LLM LoRA Only)",
+      "json_valid_pct": 99.82,
+      "precision_pct": 73.19,
+      "recall_pct": 96.29,
+      "f1_pct": 83.16,
+      "cls_acc_pct": 49.07,
+      "false_alarm_rate_pct": 77.33,
+      "bad_cases": 325
+    },
+    {
+      "id": "Exp 2",
+      "name": "SFT + Unfreeze Aligner (PatchMerger)",
+      "json_valid_pct": 99.82,
+      "precision_pct": 73.91,
+      "recall_pct": 94.69,
+      "f1_pct": 83.02,
+      "cls_acc_pct": 49.87,
+      "false_alarm_rate_pct": 73.26,
+      "bad_cases": 315
+    },
+    {
+      "id": "Exp 3b",
+      "name": "SFT + Gentle On-policy DPO (lr=4e-6, beta=0.2, rpo_alpha=1.0)",
+      "json_valid_pct": 99.82,
+      "precision_pct": 74.17,
+      "recall_pct": 94.43,
+      "f1_pct": 83.08,
+      "cls_acc_pct": 49.60,
+      "false_alarm_rate_pct": 72.09,
+      "bad_cases": 314
+    },
+    {
+      "id": "Exp 3a",
+      "name": "SFT + Strong On-policy DPO (lr=1e-5, beta=0.1, rpo_alpha=0.5)",
+      "json_valid_pct": 99.82,
+      "precision_pct": 90.39,
+      "recall_pct": 54.91,
+      "f1_pct": 68.32,
+      "cls_acc_pct": 29.97,
+      "false_alarm_rate_pct": 12.79,
+      "bad_cases": 286
+    }
+  ]
+}
